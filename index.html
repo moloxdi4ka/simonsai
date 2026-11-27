@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SimonsAI — Твой цифровой помощник</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+  <!-- Сайдбар -->
+  <aside class="sidebar">
+    <div class="logo">🤖 <span>SimonsAI</span></div>
+    <div class="sidebar-menu">
+      <button class="menu-btn active" onclick="setMode('chat')">💬 Чат</button>
+      <button class="menu-btn" onclick="setMode('code')">💻 Код</button>
+      <button class="menu-btn" onclick="setMode('math')">🧮 Математика</button>
+      <button class="menu-btn" onclick="setMode('ideas')">💡 Идеи</button>
+    </div>
+    <div class="sidebar-footer">
+      <button id="clearBtn" class="clear-btn">🗑 Очистить чат</button>
+      <button id="settingsBtn" class="clear-btn" style="margin-top:10px; background:#2a2a40">⚙️ Настройки API</button>
+    </div>
+  </aside>
+
+  <!-- Основная область -->
+  <main class="main">
+    <header class="header">
+      <div class="header-title" id="modeTitle">💬 Режим: Чат</div>
+      <div class="status"><span class="dot"></span> Онлайн</div>
+    </header>
+
+    <div class="chat-container" id="chat">
+      <div class="message bot">
+        <div class="avatar">🤖</div>
+        <div class="content">
+          <p>Привет! Я <strong>SimonsAI</strong>. Выбери режим слева или просто напиши мне. Я помогу с кодом, математикой или подкину идей.</p>
+          <span class="time">Сейчас</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <textarea id="userInput" placeholder="Напиши сообщение... (Enter — отправить, Shift+Enter — новая строка)" rows="1"></textarea>
+      <button id="sendBtn">➤</button>
+    </div>
+  </main>
+</div>
+
+<!-- Модалка настроек API -->
+<div id="settingsModal" class="modal">
+  <div class="modal-content">
+    <h3>⚙️ Настройки API</h3>
+    <p>Чтобы SimonsAI отвечал умно, вставь сюда API-ключ от <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a> или <a href="https://makersuite.google.com/app/apikey" target="_blank">Google Gemini</a>.</p>
+    <p style="font-size:0.8rem; color:#888;">Ключ хранится только в твоем браузере (localStorage). Если оставить пустым — я буду использовать локальные заготовки.</p>
+    <input type="password" id="apiKeyInput" placeholder="Вставь API ключ...">
+    <div style="display:flex; gap:10px; margin-top:15px;">
+      <button id="saveKeyBtn" class="primary-btn">Сохранить</button>
+      <button id="closeModalBtn" class="secondary-btn">Закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
